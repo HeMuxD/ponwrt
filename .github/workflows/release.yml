@@ -98,7 +98,7 @@ jobs:
 
       - name: Download sources
         env:
-          CURL_OPTIONS: "--max-time 600 --retry 5 --retry-all-errors --retry-delay 3"
+          CURL_OPTIONS: "--connect-timeout 10 --max-time 300 --speed-limit 1024 --speed-time 25 --retry 3 --retry-delay 2 --retry-all-errors"
         run: |
           for attempt in 1 2 3 4; do
             if make download -j"$(nproc)"; then
