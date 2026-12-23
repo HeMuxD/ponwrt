@@ -97,7 +97,17 @@ jobs:
             ponwrt-ccache-${{ matrix.target }}-
 
       - name: Download sources
-        run: make download -j"$(nproc)"
+        env:
+          CURL_OPTIONS: "--max-time 600 --retry 5 --retry-all-errors --retry-delay 3"
+        run: |
+          for attempt in 1 2 3 4; do
+            if make download -j"$(nproc)"; then
+              exit 0
+            fi
+            echo "::warning::download attempt $attempt failed; retrying"
+            sleep 10
+          done
+          exit 1
 
       - name: Build ${{ matrix.target }}
         run: make -j"$(nproc)"
